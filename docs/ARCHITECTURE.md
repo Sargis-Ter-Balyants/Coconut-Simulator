@@ -1,0 +1,8 @@
+# Architecture
+
+- `CoconutGame` coordinates the mode, lifecycle, interface, camera, audio and island. `CoconutInterface` emits user actions. `CoconutText` reads the three-language TSV. The normal game and visual benchmark both use this scene and controller.
+- `CoconutIsland` builds a deterministic terrain and landmarks. `IslandModels` creates the meshes. `IslandWildlife` owns reusable actors and updates them at 24 Hz. Grass and pebbles use MultiMesh. Detailed near palms fall back to simpler fronds at distance.
+- `IslandClimate` blends weather and time and supplies wind and wave phase. The water shader and rigid body use the same height formula and clock. Material shading is procedural and the shader uniforms are driven by the scene state.
+- `CoconutBody` applies native torque, friction, forces and buoyancy. `CoconutCamera` separates UI, stick and camera touch tracking, and queries physics for camera obstruction. `IslandSurvival` pools telegraphs and attack visuals.
+- `Profile` owns settings, statistics and local progression in `user://passport.json`. A staging file is flushed before atomic replacement. Valid previous data rotates into a backup. A corrupt primary retries the backup. Unrecognized newer save versions are read-only so they survive downgrade. The local session saves active time and bests periodically and on backgrounding.
+- `CoconutProgress` defines achievements, discoveries, cosmetic gates and thought text. `CoconutSoundscape` mixes long synthesized layers and pooled spatial events across dedicated buses. Photos are PNG files in the app's private storage, shown through the in-game album.

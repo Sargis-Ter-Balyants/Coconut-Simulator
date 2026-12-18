@@ -1,0 +1,13 @@
+.godot/
+.android/
+android/
+builds/*
+!builds/.gitkeep
+!builds/VALIDATION.md
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+.DS_Store
+__pycache__/
